@@ -6,6 +6,10 @@ A studio coordinator collects work from several potters. One person usually inte
 
 ![Kilnfold ceramic studio](public/kiln.png)
 
+### Where the data comes from
+
+Users submit the firing labels. Kilnfold queries no external supplier database. Validators check whether they agree on the interpretation of the submitted text. Their consensus establishes neither source authenticity nor firing safety. On-chain records are public snapshots of the submitted data and selections. They do not refresh continuously when a supplier revises a label.
+
 ## Try a firing
 
 1. Select **View live example** for a read-only record. **Firing records** also includes a held batch. The two built-in examples display labeled snapshots if the RPC is unavailable.
@@ -29,7 +33,16 @@ The result is HOLD or READY. Only the sender can move READY to SEALED. The contr
 | Mist02 | One unknown label blocks all assignments. | [Held state](state-hold.json) |
 | Flint03 | The browser example reduces capacity to five. The 4-unit jar and 2-unit bowl must separate, giving three loads. | [Browser transactions](browser.json) · [Finalized view](browser-plan.png) |
 
-[Network manifest](network.json) lists the source SHA-256, studio address, transaction hashes and votes. The receipt files contain SDK responses. Results reflect majority agreement. No unanimous vote is assumed.
+[Network manifest](network.json) lists the source SHA-256, studio address, transaction hashes and votes. The four receipt files are compact extracts of SDK responses. They retain every recorded vote, including idle entries. Results reflect majority agreement. No unanimous vote is assumed.
+
+### GenLayer Explorer · Stable Studionet
+
+- [Contract deployment](https://explorer-studio.genlayer.com/tx/0xfe0dc4acfbbbaab8f95ce431106709455f0ca283044e1e0bac2f1be0247c2eba)
+- [Ember01 · arrange](https://explorer-studio.genlayer.com/tx/0xf4066468aef9ce60d1345e0cc6e8c3885863f4e5498adf7d21f43e3ad6db4144)
+- [Ember01 · seal](https://explorer-studio.genlayer.com/tx/0x92f0a7f2b5c613d100b7f1e9fd30de60d39fae713f0165ee8178ec04d9112b5f)
+- [Mist02 · arrange](https://explorer-studio.genlayer.com/tx/0xdf2ad211760d401e9c76388fbd24512f79a404239c8d4536cd0f59320e7f600c)
+- [Flint03 · arrange](https://explorer-studio.genlayer.com/tx/0xd728b50851b9bd1868657f4b6e432f30f4da243405690b5305ebf4eee64b3826)
+- [Flint03 · seal](https://explorer-studio.genlayer.com/tx/0x814b6f5b9b458ee39bf2e633a6515a39295135911dc3f5c5f99ce5a207177411)
 
 ## Run locally
 
@@ -39,7 +52,7 @@ Use Node 24, npm and Python 3.12. Run npm ci, then npm run dev. For the GitHub P
 - `node verify.mjs` checks deployed source, four transaction receipts, call arguments and the latest finalized state of both example records.
 - `node browser-check.mjs` checks the additional two browser transaction receipts and the three-load record.
 
-Stable Studionet uses chain 61999 and https://studio.genlayer.com/api. The app uses genlayer-js 2.2.1. Gas price must be zero. Consensus still requires test GEN. The temporary signer requests one faucet GEN at zero balance. Injected wallets need their own test funds. Browser writes were exercised with a temporary signer. Injected wallet support requires a compatible extension and network configuration.
+Stable Studionet uses chain 61999 and https://studio.genlayer.com/api. The app uses genlayer-js 2.2.1. Gas price must be zero. The protocol requires a consensus fee deposit in test GEN. Kilnfold neither receives nor holds this deposit. The contract call value remains zero. The temporary signer requests one faucet GEN at zero balance. Injected wallets need their own test funds. Browser writes were exercised with a temporary signer. Injected wallet support requires a compatible extension and network configuration.
 
 ## Limits
 
