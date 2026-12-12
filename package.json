@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "vite build --base=/kilnfold-genlayer/",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.1",
+    "vite": "7.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "@fontsource/bodoni-moda": "5.3.1"
+  }
+}

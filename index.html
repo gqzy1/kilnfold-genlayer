@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kilnfold — Shared kiln planner</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#"><img src="./mark.svg" alt="" />KILNFOLD</a>
+        <div class="links">
+          <a href="#bench">Studio</a><a href="#archive">Firing records</a
+          ><button id="guide">How it works</button>
+        </div>
+        <button id="wallet">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M3 6l15-4v5M3 6v13q0 2 2 2h16V7H4L3 6ZM21 12h-6v4h6" />
+          </svg>
+          <span>Connect wallet</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="embers"></div>
+        <div class="copy">
+          <small><b></b> SHARED KILN PLANNER</small>
+          <h1>One kiln.<br /><i>Many hands.</i></h1>
+          <p>
+            Bring your studio’s pieces together. Find the fewest compatible
+            loads and seal a shared firing plan on GenLayer.
+          </p>
+          <div class="actions">
+            <a href="#bench" class="hot">Plan a firing <span>↘</span></a
+            ><button id="sample">View live example ↗</button>
+          </div>
+        </div>
+        <div class="plate">FIG. 01 &nbsp; / &nbsp; CRACKLE GLAZE</div>
+      </section>
+      <section id="bench" class="wrap">
+        <div class="heading">
+          <div>
+            <small>01 &nbsp; / &nbsp; STUDIO</small>
+            <h2>Firing bench</h2>
+          </div>
+          <div class="tabs">
+            <button class="active" id="edit">Manifest</button
+            ><button id="results">Load plan</button>
+          </div>
+        </div>
+        <div id="draft">
+          <div class="layout">
+            <div>
+              <div class="line">
+                <h3>Pieces <em id="count"></em></h3>
+                <button id="add">＋ Add piece</button>
+              </div>
+              <div id="pieces"></div>
+              <div class="line">
+                <button id="reset">Restore example</button
+                ><button id="clear">Clear entries</button>
+              </div>
+            </div>
+            <aside>
+              <small>STUDIO SETTINGS</small
+              ><label>Record ID<input id="name" maxlength="32" /></label
+              ><label
+                >Space per load (units)<input
+                  id="capacity"
+                  type="number"
+                  min="1"
+                  max="100"
+                  value="6"
+              /></label>
+              <div class="line">
+                <span>Total space</span><strong id="total"></strong>
+              </div>
+              <p>
+                Use cones 1–10 and specify oxidation, reduction or both. All
+                labels become public. Verify actual firing conditions with your
+                studio.
+              </p>
+              <button class="hot" id="plan">Arrange on GenLayer ↗</button>
+            </aside>
+          </div>
+        </div>
+        <div id="output" hidden></div>
+        <div id="notice" role="status" hidden></div>
+      </section>
+      <section class="wrap" id="archive">
+        <small>02 &nbsp; / &nbsp; ON-CHAIN ARCHIVE</small>
+        <h2>Firing records</h2>
+        <div class="line" id="presets">
+          <button id="sealed">Ember01 · Shared load ↗</button
+          ><button id="hold">Mist02 · Missing label ↗</button>
+        </div>
+        <form id="lookup">
+          <label
+            >Studio address<input
+              id="owner"
+              required
+              placeholder="0x…" /></label
+          ><label>Record ID<input id="record" required /></label
+          ><button class="hot">Read record ↗</button>
+        </form>
+        <div id="history"></div>
+        <div id="proof"></div>
+      </section>
+    </main>
+    <footer>
+      <button id="help">How it works</button><span>KILNFOLD © 2026</span
+      ><a id="contract" target="_blank" rel="noopener">Studionet · 61999 ↗</a
+      ><a href="https://github.com/gqzy1/kilnfold-genlayer">GitHub ↗</a>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="modal"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

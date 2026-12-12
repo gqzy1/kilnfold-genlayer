@@ -1,0 +1,84 @@
+{
+  "capacity": 6,
+  "entries": [
+    [
+      "Moon jar",
+      4,
+      "Cones 5 to 6, oxidation only."
+    ],
+    [
+      "Milk bowl",
+      2,
+      "Cone 6, oxidation or reduction."
+    ],
+    [
+      "Iron vase",
+      3,
+      "Cones 8 through 10, reduction only."
+    ],
+    [
+      "Ash cup",
+      1,
+      "Cone 9, reduction only."
+    ]
+  ],
+  "loads": [
+    {
+      "high": 6,
+      "items": [
+        0,
+        1
+      ],
+      "low": 6,
+      "modes": [
+        "O"
+      ],
+      "space": 6
+    },
+    {
+      "high": 9,
+      "items": [
+        2,
+        3
+      ],
+      "low": 9,
+      "modes": [
+        "R"
+      ],
+      "space": 4
+    }
+  ],
+  "rows": [
+    [
+      5,
+      6,
+      "O"
+    ],
+    [
+      6,
+      6,
+      "B"
+    ],
+    [
+      8,
+      10,
+      "R"
+    ],
+    [
+      9,
+      9,
+      "R"
+    ]
+  ],
+  "selection": [
+    [
+      6,
+      "O"
+    ],
+    [
+      9,
+      "R"
+    ]
+  ],
+  "status": "SEALED"
+}

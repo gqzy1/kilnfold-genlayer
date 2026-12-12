@@ -1,0 +1,25 @@
+{
+  "arrange": {
+    "functionName": "arrange",
+    "args": [
+      "Ember01",
+      6,
+      "[[\"Moon jar\", 4, \"Cones 5 to 6, oxidation only.\"], [\"Milk bowl\", 2, \"Cone 6, oxidation or reduction.\"], [\"Iron vase\", 3, \"Cones 8 through 10, reduction only.\"], [\"Ash cup\", 1, \"Cone 9, reduction only.\"]]"
+    ]
+  },
+  "seal": {
+    "functionName": "seal",
+    "args": [
+      "Ember01",
+      "[[6,\"O\"],[9,\"R\"]]"
+    ]
+  },
+  "hold": {
+    "functionName": "arrange",
+    "args": [
+      "Mist02",
+      6,
+      "[[\"Moon jar\", 4, \"Cones 5 to 6, oxidation only.\"], [\"Unmarked cup\", 2, \"No firing information available.\"]]"
+    ]
+  }
+}
